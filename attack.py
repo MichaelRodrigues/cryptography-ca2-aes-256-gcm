@@ -89,29 +89,21 @@ def main():
 
     print("\nKnown plaintext:", known_plaintext.decode())
 
-    start_time = time.perf_counter()
-
-    recovered = recover_plaintext(
-        known_plaintext,
-        known_nonce,
-        known_ciphertext,
-        target_nonce,
-        target_ciphertext
-    )
-
-    recovery_time = time.perf_counter() - start_time
-
-    print(
-        f"Plaintext recovery computation: {recovery_time:.9f} seconds"
-    )
-
     try:
+        start_time = time.perf_counter()
+
         recovered = recover_plaintext(
             known_plaintext,
             known_nonce,
             known_ciphertext,
             target_nonce,
             target_ciphertext
+        )
+
+        recovery_time = time.perf_counter() - start_time
+
+        print(
+            f"Plaintext recovery computation: {recovery_time:.9f} seconds"
         )
 
         print("Recovered plaintext:", recovered.decode())
