@@ -57,4 +57,3 @@ def decrypt(
         ciphertext,
         associated_data
     )
-
